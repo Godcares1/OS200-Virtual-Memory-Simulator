@@ -11,10 +11,10 @@ sometimes increase page faults under FIFO replacement.
 class BeladyAnomalySimulator:
 
     def __init__(self, reference_string):
-        if not reference_string:
-            raise ValueError("Reference string cannot be empty.")
+        if not isinstance(reference_string, (list, tuple)) or not reference_string:
+            raise ValueError("Reference string must be a non-empty list or tuple.")
 
-        if any(not isinstance(page, int) or page < 0
+        if any(isinstance(page, bool) or not isinstance(page, int) or page < 0
                for page in reference_string):
             raise ValueError("Page references must be non-negative integers.")
 
@@ -22,7 +22,7 @@ class BeladyAnomalySimulator:
 
     def simulate_fifo(self, frame_count):
 
-        if not isinstance(frame_count, int) or frame_count <= 0:
+        if isinstance(frame_count, bool) or not isinstance(frame_count, int) or frame_count <= 0:
             raise ValueError("Frame count must be a positive integer.")
 
         frames = []
@@ -66,7 +66,8 @@ class BeladyAnomalySimulator:
 
     def analyze(self, min_frames=1, max_frames=7):
 
-        if not isinstance(min_frames, int) or not isinstance(max_frames, int):
+        if (isinstance(min_frames, bool) or isinstance(max_frames, bool)
+                or not isinstance(min_frames, int) or not isinstance(max_frames, int)):
             raise ValueError("Frame limits must be integers.")
 
         if min_frames <= 0 or max_frames < min_frames:

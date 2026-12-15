@@ -3,7 +3,6 @@ import unittest
 
 from modules.belady_anomaly import BeladyAnomalySimulator
 
-
 class TestBeladyAnomalySimulator(unittest.TestCase):
 
     def setUp(self):
@@ -43,6 +42,25 @@ class TestBeladyAnomalySimulator(unittest.TestCase):
         with self.assertRaises(ValueError):
             BeladyAnomalySimulator([1, -2, 3])
 
+    def test_boolean_page_reference(self):
+        with self.assertRaises(ValueError):
+            BeladyAnomalySimulator([1, True, 3])
+
+    def test_boolean_frame_count(self):
+        with self.assertRaises(ValueError):
+            self.simulator.simulate_fifo(True)
+
+    def test_empty_reference_string(self):
+        with self.assertRaises(ValueError):
+            BeladyAnomalySimulator([])
+
+    def test_boolean_frame_range(self):
+        with self.assertRaises(ValueError):
+            self.simulator.analyze(True, 4)
+
+    def test_invalid_frame_range(self):
+        with self.assertRaises(ValueError):
+            self.simulator.analyze(-1, 4)
 
 if __name__ == "__main__":
     unittest.main()
