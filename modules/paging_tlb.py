@@ -76,10 +76,9 @@ class PagingTLBSimulator:
 
         Returns a dictionary containing translation details.
         """
-
-        if not isinstance(virtual_address, int) or virtual_address < 0:
+        if isinstance(virtual_address, bool) or not isinstance(virtual_address, int) or virtual_address < 0:
             raise ValueError("Virtual address must be a non-negative integer.")
-
+        
         page_number = virtual_address // self.page_size
         offset = virtual_address % self.page_size
 
