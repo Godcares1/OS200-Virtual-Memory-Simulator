@@ -1,4 +1,3 @@
-
 import unittest
 
 from modules.page_replacement import PageReplacementSimulator
@@ -43,6 +42,26 @@ class TestPageReplacementSimulator(unittest.TestCase):
     def test_invalid_frame_count(self):
         with self.assertRaises(ValueError):
             PageReplacementSimulator([1, 2, 3], 0)
+
+    def test_boolean_frame_count(self):
+        with self.assertRaises(ValueError):
+            PageReplacementSimulator([1, 2, 3], True)
+
+    def test_boolean_page_reference(self):
+        with self.assertRaises(ValueError):
+            PageReplacementSimulator([1, True, 3], 3)
+
+    def test_empty_reference_string(self):
+        with self.assertRaises(ValueError):
+            PageReplacementSimulator([], 3)
+
+    def test_invalid_reference_string_type(self):
+        with self.assertRaises(ValueError):
+            PageReplacementSimulator(None, 3)
+
+    def test_invalid_algorithm_type(self):
+        with self.assertRaises(ValueError):
+            self.simulator.simulate(None)
 
 
 if __name__ == "__main__":
