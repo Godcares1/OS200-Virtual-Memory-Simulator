@@ -1,4 +1,3 @@
-
 """
 Project: Virtual Memory Management Simulator
 Course: OS200 - Operating Systems
@@ -10,13 +9,13 @@ Implements FIFO, LRU, Optimal and Clock page replacement.
 class PageReplacementSimulator:
 
     def __init__(self, reference_string, frame_count):
-        if not isinstance(frame_count, int) or frame_count <= 0:
+        if isinstance(frame_count, bool) or not isinstance(frame_count, int) or frame_count <= 0:
             raise ValueError("Frame count must be a positive integer.")
 
-        if not reference_string:
-            raise ValueError("Reference string cannot be empty.")
+        if not isinstance(reference_string, (list, tuple)) or not reference_string:
+            raise ValueError("Reference string must be a non-empty list or tuple.")
 
-        if any(not isinstance(page, int) or page < 0
+        if any(isinstance(page, bool) or not isinstance(page, int) or page < 0
                for page in reference_string):
             raise ValueError("Page references must be non-negative integers.")
 
@@ -24,6 +23,9 @@ class PageReplacementSimulator:
         self.frame_count = frame_count
 
     def simulate(self, algorithm):
+        if not isinstance(algorithm, str):
+            raise ValueError("Algorithm must be a string.")
+
         algorithm = algorithm.upper()
 
         if algorithm not in ("FIFO", "LRU", "OPTIMAL", "CLOCK"):
